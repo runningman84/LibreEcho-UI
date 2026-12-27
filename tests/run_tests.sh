@@ -55,6 +55,8 @@ make build/test-network-health build/test-adapter-client-events build/test-gatew
 ./build/test-network-health
 ./build/test-adapter-client-events
 ./build/test-gateway-probe
+make build/test-keep-warm
+./build/test-keep-warm
 ./build/test-factory-reset
 make build/test-factory-reset-linux
 ./build/test-factory-reset-linux

@@ -24,6 +24,7 @@ static const struct settings_key copyable[] = {
     {"eq_treble", LE_SETTINGS_AUDIO},
     {"boost_db", LE_SETTINGS_AUDIO},
     {"home_assistant_url", LE_SETTINGS_HA},
+    {"music_assistant_url", LE_SETTINGS_MA},
     {"led_brightness", LE_SETTINGS_LED},
     {"led_visualizer_enabled", LE_SETTINGS_LED},
     {"button_action_brightness", LE_SETTINGS_LED},
@@ -34,6 +35,7 @@ static const struct { const char *name; unsigned group; } group_names[] = {
     {"voice", LE_SETTINGS_VOICE},
     {"audio", LE_SETTINGS_AUDIO},
     {"ha", LE_SETTINGS_HA},
+    {"ma", LE_SETTINGS_MA},
     {"led", LE_SETTINGS_LED}
 };
 

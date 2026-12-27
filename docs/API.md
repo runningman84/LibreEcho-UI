@@ -1098,6 +1098,35 @@ bytes, no spaces, quotes or markup characters) are accepted; anything else
 returns HTTP 400 and leaves the saved address unchanged. Saving the address
 does not restart the voice pipeline.
 
+#### GET /api/v1/music-assistant
+
+The optional Music Assistant origin used by the keep-warm probe (#482):
+
+```json
+{ "url": "http://music.example.org:8095", "configured": true }
+```
+
+`url` is empty and `configured` is `false` until an address is saved.
+
+#### PUT /api/v1/music-assistant
+
+Sets (or, with an empty `url`, clears) the Music Assistant address. Requires
+`X-LibreEcho-CSRF`. The same address rules as
+`PUT /api/v1/home-assistant` apply. Saving it never restarts anything; it
+only gives the keep-warm probe a second target.
+
+#### Keep-warm probes (#482)
+
+A wireless LibreEcho in Wi-Fi power save only answers ARP from peers it has
+recently talked to, so an idle device can be unreachable until it initiates
+contact itself. The daemon therefore opens one short-lived TCP connection to
+the Home Assistant address (and, when configured, the Music Assistant
+address) once a minute, from its existing one-per-second tick. The connection
+carries no data; it exists to keep the ARP entry and the power-save buffering
+state fresh. A target that does not answer within 3 s is retried on the next
+interval; reachability changes are logged. `LIBREECHO_KEEPWARM_INTERVAL_MS`
+overrides the one-minute interval (1 ms to 86400000 ms).
+
 #### GET /api/v1/assistant
 
 Returns assistant configuration, ChatGPT device-login state, pipeline

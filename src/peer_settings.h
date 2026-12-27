@@ -26,11 +26,12 @@ enum le_settings_group {
     LE_SETTINGS_VOICE = 1u << 0, /* wake word, its sensitivity, speech end and VAD tuning */
     LE_SETTINGS_AUDIO = 1u << 1, /* speaker volume, microphone gain, equaliser and speaker boost */
     LE_SETTINGS_HA = 1u << 2,    /* Home Assistant address */
-    LE_SETTINGS_LED = 1u << 3    /* LED brightness, visualizer, action and mute ring brightness */
+    LE_SETTINGS_LED = 1u << 3,   /* LED brightness, visualizer, action and mute ring brightness */
+    LE_SETTINGS_MA = 1u << 4     /* Music Assistant address (#482) */
 };
-#define LE_SETTINGS_ALL (LE_SETTINGS_VOICE | LE_SETTINGS_AUDIO | LE_SETTINGS_HA | LE_SETTINGS_LED)
+#define LE_SETTINGS_ALL (LE_SETTINGS_VOICE | LE_SETTINGS_AUDIO | LE_SETTINGS_HA | LE_SETTINGS_LED | LE_SETTINGS_MA)
 
-/* "voice", "audio", "ha" or "led" to its bit; LE_SETTINGS_NONE otherwise. */
+/* "voice", "audio", "ha", "ma" or "led" to its bit; LE_SETTINGS_NONE otherwise. */
 unsigned le_settings_group_from_name(const char *name);
 /* The name of one group bit, or NULL when group is not exactly one known bit. */
 const char *le_settings_group_name(unsigned group);
